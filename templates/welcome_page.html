@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartStock | Welcome</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(120deg,#667eea,#764ba2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+/* MAIN CONTAINER */
+.container{
+  width:90%;
+  max-width:1100px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+}
+
+/* LEFT TEXT */
+.left{
+  flex:1;
+}
+
+.left h1{
+  font-size:48px;
+  margin-bottom:15px;
+}
+
+.left h1 span{
+  color:#22c55e;
+}
+
+.left p{
+  font-size:18px;
+  opacity:0.9;
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  gap:20px;
+}
+
+.buttons a{
+  text-decoration:none;
+  padding:14px 30px;
+  border-radius:30px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.get-started{
+  background:#22c55e;
+  color:white;
+}
+
+.get-started:hover{
+  background:#16a34a;
+}
+
+.login{
+  border:2px solid white;
+  color:white;
+}
+
+.login:hover{
+  background:white;
+  color:#4f46e5;
+}
+
+/* RIGHT CARD */
+.right{
+  flex:1;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(20px);
+  padding:40px;
+  border-radius:30px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.35);
+  text-align:center;
+}
+
+.right i{
+  font-size:70px;
+  margin-bottom:20px;
+}
+
+.right h2{
+  margin-bottom:10px;
+}
+
+.right p{
+  font-size:15px;
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LEFT CONTENT -->
+  <div class="left">
+    <h1>Welcome to <span>SmartStock</span></h1>
+    <p>
+      SmartStock is a modern inventory management system designed to help
+      businesses track products, manage stock, and monitor sales efficiently
+      with role-based access for Admin and Employees.
+    </p>
+
+    <div class="buttons">
+      <a href="/login-page" class="get-started">Get Started</a>
+      <a href="/login-page" class="login">Login</a>
+    </div>
+
+  </div>
+
+  <!-- RIGHT CARD -->
+  <div class="right">
+    <i class="fa-solid fa-warehouse"></i>
+    <h2>Inventory Made Easy</h2>
+    <p>
+      Track products • Manage users • Control stock • View transactions
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

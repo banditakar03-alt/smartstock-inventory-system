@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Employee Dashboard | SmartStock</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{margin:0;background:#f4f6fb}
+.dashboard{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:linear-gradient(135deg,#0ea5e9,#2563eb);
+  color:white;
+  padding:24px;
+}
+.sidebar h3{text-align:center}
+.sidebar button{
+  width:100%;padding:14px;margin:6px 0;
+  border:none;border-radius:14px;
+  background:rgba(255,255,255,.25);
+  color:white;cursor:pointer
+}
+.sidebar button:hover{background:rgba(255,255,255,.45)}
+.logout{background:#dc2626 !important}
+
+/* MAIN */
+.main{flex:1;padding:30px}
+.card{
+  background:white;
+  border-radius:22px;
+  padding:26px;
+  margin-bottom:26px;
+  box-shadow:0 20px 40px rgba(0,0,0,.12)
+}
+.hidden{display:none}
+
+/* ALERT */
+.alert{
+  background:#dc2626;
+  color:white;
+  padding:16px;
+  border-radius:16px;
+  margin-bottom:16px;
+}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;text-align:center}
+th{background:#eef2ff}
+td{border-top:1px solid #ddd}
+.low{background:#fee2e2;color:#991b1b}
+
+/* BUTTONS */
+button{padding:6px 14px;border:none;border-radius:14px;cursor:pointer}
+.sell{background:#16a34a;color:white}
+.notify{background:#f59e0b;color:white}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3 id="empName">Employee</h3>
+    <p style="text-align:center;font-size:14px">(Employee)</p>
+
+    <button onclick="showPage('overview')">🏠 Overview</button>
+    <button onclick="showPage('products')">📦 Products</button>
+    <button onclick="showPage('sales')">💰 Sales</button>
+    <button onclick="showPage('transactions')">📊 Transactions</button>
+    <button class="logout" onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ALERTS -->
+    <div id="systemLowStock" class="alert hidden"></div>
+
+    <!-- OVERVIEW -->
+    <div id="overview" class="card">
+      <h3>Overview</h3>
+
+      <div style="display:flex;gap:20px;margin-bottom:20px">
+        <div class="card" style="flex:1;text-align:center">
+          <h1 id="totalProducts">0</h1><p>Total Products</p>
+        </div>
+        <div class="card" style="flex:1;text-align:center">
+          <h1 id="totalStock">0</h1><p>Total Stock</p>
+        </div>
+        <div class="card" style="flex:1;text-align:center">
+          <h1 id="inventoryValue">0</h1><p>Inventory Value</p>
+        </div>
+      </div>
+
+      <div style="height:320px">
+        <canvas id="stockChart"></canvas>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="products" class="card hidden">
+      <h3>Products (View Only)</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Qty</th>
+            <th>Notify</th>
+          </tr>
+        </thead>
+        <tbody id="employeeProductTable">
+      <!-- DATA WILL COME HERE -->
+    </tbody>
+  </table>
+</div>
+
+    <!-- SALES -->
+    <div id="sales" class="card hidden">
+      <h3>Sales</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Available</th>
+            <th>Sell Qty</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+    <tbody id="employeeSalesTable"></tbody>
+  </table>
+</div>
+
+    <!-- TRANSACTIONS -->
+    <div id="transactions" class="card hidden">
+      <h3>My Transactions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Change</th>
+            <th>Type</th>
+            <th>Date</th>
+          </tr>
+      </thead>
+    <tbody id="employeeTransactionTable"></tbody>
+  </table>
+</div>
+
+  </div>
+</div>
+
+<script src="/static/js/employee.js"></script>
+</body>
+</html>

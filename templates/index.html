@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | SmartStock</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(120deg,#667eea,#764ba2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+
+/* CARD */
+.card{
+  width:430px;
+  padding:45px;
+  border-radius:28px;
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(20px);
+  box-shadow:0 40px 90px rgba(0,0,0,.35);
+  text-align:center;
+}
+
+.card i.logo{
+  font-size:60px;
+  margin-bottom:10px;
+}
+
+.card h2{margin:10px 0 5px}
+.card p{font-size:14px;opacity:.85;margin-bottom:30px}
+
+/* INPUT */
+.input-group{
+  position:relative;
+  margin-bottom:16px;
+}
+
+.input-group input,
+.input-group select{
+  width:100%;
+  padding:14px 45px 14px 18px;
+  border:none;
+  border-radius:14px;
+  outline:none;
+}
+
+.input-group i{
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#555;
+}
+
+/* ACTION ROW */
+.actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+.actions a{
+  color:#22c55e;
+  font-weight:600;
+  text-decoration:none;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+#loginMsg{
+  margin-top:12px;
+  color:#fecaca;
+  font-size:14px;
+}
+
+/* FOOTER */
+.footer{
+  margin-top:25px;
+  font-size:14px;
+}
+
+.footer a{
+  color:#22c55e;
+  font-weight:600;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <i class="fa-solid fa-warehouse logo"></i>
+  <h2>SmartStock</h2>
+  <p>Secure Inventory Management Login</p>
+
+  <!-- EMAIL -->
+  <div class="input-group">
+    <input id="loginEmail" placeholder="Email">
+    <i class="fa-solid fa-envelope"></i>
+  </div>
+
+  <!-- PASSWORD -->
+  <div class="input-group">
+    <input id="loginPass" type="password" placeholder="Password">
+    <i class="fa-solid fa-lock"></i>
+  </div>
+
+  <!-- ROLE -->
+  <div class="input-group">
+    <select id="loginRole">
+      <option value="">Select Role</option>
+      <option value="admin">Admin</option>
+      <option value="employee">Employee</option>
+    </select>
+    <i class="fa-solid fa-user-shield"></i>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <span></span>
+    <a href="#" onclick="forgotPassword()">Forgot password?</a>
+  </div>
+
+  <button onclick="login()">Login</button>
+  <div id="loginMsg"></div>
+
+  <div class="footer">
+    New here?
+    <a href="/register">Create an account</a>
+  </div>
+</div>
+
+<!-- Flask example -->
+<script src="/static/js/login.js"></script>
+
+
+<script>
+/* UI-only forgot password */
+function forgotPassword(){
+  alert(
+    "Password recovery is handled by admin.\n\n" +
+    "Please contact your system administrator."
+  );
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartStock | Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(120deg,#667eea,#764ba2);
+}
+.card{
+  width:380px;
+  background:white;
+  padding:35px;
+  border-radius:22px;
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+input,select,button{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:12px;
+  border:1px solid #ccc;
+}
+button{
+  background:#dc2626;
+  color:white;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover{
+  background:#b91c1c;
+}
+p{
+  text-align:center;
+  font-size:14px;
+}
+a{
+  color:#4f46e5;
+  font-weight:600;
+  text-decoration:none;
+}
+#msg{
+  text-align:center;
+  font-weight:600;
+  margin-top:10px;
+}
+.success{color:#16a34a}
+.error{color:#dc2626}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Create Account</h2>
+
+  <input id="name" placeholder="Name">
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+
+  <select id="role">
+    <option value="employee">Employee</option>
+    <option value="admin">Admin</option>
+  </select>
+
+  <button onclick="register()">Register</button>
+
+  <div id="msg"></div>
+
+  <p>
+    Already registered?
+    <a href="/login-page">Login</a>
+  </p>
+</div>
+
+<script>
+function register(){
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const role = document.getElementById("role").value;
+  const msg = document.getElementById("msg");
+
+  msg.textContent = "";
+  msg.className = "";
+
+  if(!name || !email || !password){
+    msg.textContent = "All fields are required";
+    msg.className = "error";
+    return;
+  }
+
+  fetch("/register-user", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password, role })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.error){
+      msg.textContent = data.error;
+      msg.className = "error";
+      return;
+    }
+
+    msg.textContent = "✅ Registered successfully! Redirecting...";
+    msg.className = "success";
+
+    setTimeout(() => {
+      window.location.href = "/login-page";
+    }, 1500);
+  })
+  .catch(() => {
+    msg.textContent = "Server error. Try again.";
+    msg.className = "error";
+  });
+}
+</script>
+
+</body>
+</html>

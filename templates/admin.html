@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard | SmartStock</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{margin:0;background:#f4f6fb}
+.dashboard{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  width:260px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:white;
+  padding:24px;
+}
+.sidebar h3{text-align:center;margin-bottom:10px}
+.sidebar p{text-align:center;font-size:14px;opacity:.9;margin-bottom:20px}
+.sidebar button{
+  width:100%;padding:14px;margin:6px 0;
+  border:none;border-radius:14px;
+  background:rgba(255,255,255,.25);
+  color:white;cursor:pointer
+}
+.sidebar button:hover{background:rgba(255,255,255,.45)}
+.logout{background:#dc2626 !important}
+
+/* MAIN */
+.main{flex:1;padding:30px}
+.card{
+  background:white;
+  border-radius:22px;
+  padding:26px;
+  margin-bottom:26px;
+  box-shadow:0 20px 40px rgba(0,0,0,.12)
+}
+.hidden{display:none}
+
+/* STATS */
+.stats{display:flex;gap:20px;margin-bottom:20px}
+.stat{flex:1;background:#eef2ff;padding:20px;border-radius:18px;text-align:center}
+.stat h1{margin:0;color:#4f46e5}
+
+/* ALERT */
+.alert{
+  background:#dc2626;color:white;
+  padding:18px;border-radius:18px;
+  margin-bottom:20px
+}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;text-align:center}
+th{background:#eef2ff}
+td{border-top:1px solid #ddd}
+.low{background:#fee2e2;color:#991b1b}
+.profile-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.avatar{
+  position:relative;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:#22c55e;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:20px;
+}
+
+.online-dot{
+  position:absolute;
+  bottom:2px;
+  right:2px;
+  width:12px;
+  height:12px;
+  background:#16a34a;
+  border:2px solid white;
+  border-radius:50%;
+}
+
+.profile-info h3{
+  margin:0;
+  font-size:16px;
+}
+
+.profile-info p{
+  margin:0;
+  font-size:13px;
+  opacity:.85;
+}
+
+.profile-menu{
+  position:relative;
+}
+
+.profile-menu button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.dropdown{
+  position:absolute;
+  right:0;
+  top:28px;
+  background:white;
+  color:#333;
+  border-radius:12px;
+  padding:8px;
+  width:160px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.dropdown a{
+  display:block;
+  padding:8px 10px;
+  text-decoration:none;
+  color:#333;
+  font-size:14px;
+}
+
+.dropdown a:hover{
+  background:#eef2ff;
+}
+
+.hidden{display:none}
+
+/* BUTTONS */
+.action{background:#4f46e5;color:white;border:none;padding:6px 14px;border-radius:20px}
+.success{background:#16a34a}
+.warn{background:#f59e0b}
+.danger{background:#dc2626}
+input,select{padding:10px;border-radius:12px;border:1px solid #ccc;margin:4px}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="profile-box">
+  <div class="avatar">
+    <span id="avatarInitial">A</span>
+    <span class="online-dot"></span>
+  </div>
+
+  <div class="profile-info">
+    <h3 id="adminName">Admin</h3>
+    <p id="adminRole">(Admin)</p>
+  </div>
+
+  <div class="profile-menu">
+    <button onclick="toggleProfileMenu()">⋮</button>
+    <div id="profileDropdown" class="dropdown hidden">
+      <a href="#">👤 Profile</a>
+      <a href="#">⚙ Settings</a>
+      <hr>
+      <a href="/logout" style="color:#dc2626">🚪 Logout</a>
+    </div>
+  </div>
+</div>
+
+
+    <button onclick="showPage('overview')">🏠 Overview</button>
+    <button onclick="showPage('products')">📦 Products</button>
+    <button onclick="showPage('sales')">💰 Sales / Restock</button>
+    <button onclick="showPage('transactions')">📊 Transactions</button>
+    <button onclick="showPage('reports')">📄 Reports</button>
+    <button onclick="showPage('users')">👥 Users</button>
+    <button class="logout" onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- OVERVIEW -->
+    <div id="overview" class="card">
+      <h3>Overview</h3>
+      <div class="stats">
+        <!-- LOW STOCK ALERT -->
+        <div id="systemLowStock" class="alert hidden"></div>
+        <div id="employeeLowStock" class="alert hidden" style="background:#991b1b"></div>
+        <div class="stat"><h1 id="totalProducts">0</h1><p>Total Products</p></div>
+        <div class="stat"><h1 id="totalStock">0</h1><p>Total Inventory</p></div>
+        <div class="stat"><h1 id="inventoryValue">0</h1><p>Inventory Value</p></div>
+      </div>
+      <div style="height:320px">
+        <canvas id="stockChart"></canvas>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="products" class="card hidden">
+      <h3>Product Management</h3>
+      <input id="pName" placeholder="Name">
+      <input id="pQty" type="number" placeholder="Quantity">
+      <input id="pPrice" type="number" placeholder="Price">
+      <input id="pLow" type="number" placeholder="Low limit">
+      <button class="action" onclick="addProduct()">Add</button>
+
+      <input placeholder="Search..." onkeyup="filterProducts(this.value)" style="margin-top:10px">
+
+      <table style="margin-top:10px">
+        <thead><tr><th>Name</th><th>Qty</th><th>Price</th><th>Low</th><th>Action</th></tr></thead>
+        <tbody id="productTable"></tbody>
+      </table>
+    </div>
+
+    <!-- SALES -->
+<div id="sales" class="card hidden">
+  <h3>Sales / Restock</h3>
+
+  <input
+    type="text"
+    placeholder="Search product..."
+    onkeyup="filterSales(this.value)"
+    style="margin-bottom:10px"
+  >
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Qty</th>
+        <th>Change</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="salesTable"></tbody>
+  </table>
+</div>
+
+    <!-- TRANSACTIONS -->
+    <div id="transactions" class="card hidden">
+      <h3>Transactions</h3>
+      <table>
+        <thead><tr><th>Product</th><th>Change</th><th>Type</th><th>Date</th></tr></thead>
+        <tbody id="transTable"></tbody>
+      </table>
+    </div>
+    
+
+    <!-- REPORTS -->
+    <div id="reports" class="card hidden">
+      <h3>Reports</h3>
+      <button class="action" onclick="downloadTransactionsCSV()">Transactions CSV</button>
+      <button class="action" onclick="downloadTransactionsPDF()">Transactions PDF</button>
+      <br><br>
+      <button class="action" onclick="downloadUsersCSV()">Users CSV</button>
+      <button class="action" onclick="downloadUsersPDF()">Users PDF</button>
+    </div>
+
+    <!-- USERS -->
+    <div id="users" class="card hidden">
+  <h3>User Management</h3>
+
+  <!-- 🔍 SEARCH INPUT -->
+  <input
+    type="text"
+    id="userSearch"
+    placeholder="Search users..."
+    onkeyup="filterUsers(this.value)"
+    style="margin-bottom:12px;width:260px"
+  />
+
+  <!-- ADD USER FORM -->
+  <input id="uName" placeholder="Name">
+  <input id="uEmail" placeholder="Email">
+  <input id="uPass" placeholder="Password">
+  <select id="uRole">
+    <option value="employee">Employee</option>
+    <option value="admin">Admin</option>
+  </select>
+  <button class="action" onclick="addUser()">Add User</button>
+
+  <!-- TABLE -->
+  <table style="margin-top:10px">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Joined</th>
+        <th>Left</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+  </table>
+</div>
+
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>

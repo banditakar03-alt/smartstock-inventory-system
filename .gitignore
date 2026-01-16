@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+
+# Flask
+instance/
+*.log
+
+# Database / secrets
+testdb.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
